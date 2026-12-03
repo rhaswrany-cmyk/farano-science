@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05090B">
+  <meta name="description" content="فرانو؛ پلتفرم تعاملی آموزش علوم و فناوری هسته‌ای">
+  <title>FARANO | فرانو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#05090B;--panel:#0B1719;--gold:#E9B949;
+      --teal:#00C9B7;--amber:#FF9F1C;--white:#EAF5F4;
+      --muted:#91A5A4;--line:rgba(255,255,255,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:'Vazirmatn',sans-serif}
+    a{color:inherit;text-decoration:none}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,9,11,.9);backdrop-filter:blur(16px);z-index:5}
+    .brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+    .logo{width:42px;height:42px}
+    .links{display:flex;gap:26px;color:var(--muted);font-size:13px}
+    .links a:hover{color:var(--teal)}
+    .hero{min-height:570px;padding:90px 8% 65px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 75% 45%,rgba(0,201,183,.12),transparent 45%)}
+    .eyebrow{color:var(--teal);font-size:12px;letter-spacing:3px;font-weight:700}
+    h1{font-size:clamp(48px,8vw,82px);line-height:1.15;margin:20px 0;color:var(--white);letter-spacing:2px}
+    h1 span{color:var(--gold)}
+    .intro{color:var(--muted);line-height:2.2;font-size:16px;max-width:570px}
+    .actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+    .btn{border:1px solid var(--gold);padding:12px 23px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;background:var(--gold);color:#10110C;font-weight:800}
+    .btn.secondary{background:transparent;color:var(--white);border-color:var(--line)}
+    .atom{width:min(100%,360px);margin:auto;filter:drop-shadow(0 0 35px rgba(0,201,183,.12))}
+    .section{padding:65px 8%}
+    .section-head{text-align:center;margin-bottom:35px}
+    .section-head h2{font-size:28px;margin:8px}
+    .section-head p{color:var(--muted);font-size:13px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{padding:24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#102023,#091113);min-height:190px;transition:.25s}
+    .card:hover{border-color:var(--teal);transform:translateY(-4px)}
+    .symbol{font-size:27px;color:var(--gold)}
+    .card h3{font-size:17px;margin:13px 0 8px}
+    .card p{font-size:12px;color:var(--muted);line-height:2}
+    .tag{font-size:10px;color:var(--teal)}
+    footer{border-top:1px solid var(--line);padding:25px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+    @media(max-width:700px){.nav{padding:0 5%;height:66px}.links{gap:12px;font-size:10px}.brand{font-size:19px}.hero{grid-template-columns:1fr;text-align:center;padding:65px 6% 40px}.intro{margin:auto}.actions{justify-content:center}.atom{width:220px}.cards{grid-template-columns:1fr}.section{padding:48px 6%}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 100 100" fill="none" aria-label="FARANO">
+        <circle cx="50" cy="50" r="8" fill="#E9B949"/>
+        <ellipse cx="50" cy="50" rx="39" ry="15" stroke="#00C9B7" stroke-width="2.5" transform="rotate(35 50 50)"/>
+        <ellipse cx="50" cy="50" rx="39" ry="15" stroke="#E9B949" stroke-width="2.5" transform="rotate(-35 50 50)"/>
+        <circle cx="20" cy="31" r="4" fill="#00C9B7"/>
+        <circle cx="80" cy="69" r="4" fill="#FF9F1C"/>
+      </svg>
+      FARANO
+    </a>
+    <div class="links"><a href="#labs">آزمایشگاه‌ها</a><a href="#learn">آموزش</a><a href="#about">درباره ما</a></div>
+  </nav>
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <div class="eyebrow">SCIENCE • ENERGY • FUTURE</div>
+        <h1>فراتر از<br><span>دانش امروز</span></h1>
+        <p class="intro">به فرانو خوش آمدید؛ جایی برای کشف جهان شگفت‌انگیز اتم، شناخت انرژی و تجربه تعاملی علم. آینده با پرسش آغاز می‌شود.</p>
+        <div class="actions">
+          <a class="btn" href="#labs">ورود به آزمایشگاه</a>
+          <a class="btn secondary" href="#learn">کشف دنیای علم</a>
+        </div>
+      </div>
+      <svg class="atom" viewBox="0 0 400 400" fill="none" role="img" aria-label="نماد گرافیکی اتم">
+        <defs><radialGradient id="core"><stop stop-color="#FFF1B0"/><stop offset="1" stop-color="#E9B949"/></radialGradient></defs>
+        <circle cx="200" cy="200" r="17" fill="url(#core)"/>
+        <ellipse cx="200" cy="200" rx="150" ry="55" stroke="#00C9B7" stroke-width="2" transform="rotate(30 200 200)" opacity=".9"/>
+        <ellipse cx="200" cy="200" rx="150" ry="55" stroke="#E9B949" stroke-width="2" transform="rotate(-30 200 200)" opacity=".8"/>
+        <ellipse cx="200" cy="200" rx="150" ry="55" stroke="#00C9B7" stroke-width="2" transform="rotate(90 200 200)" opacity=".55"/>
+        <circle cx="329" cy="126" r="8" fill="#00C9B7"/>
+        <circle cx="72" cy="256" r="7" fill="#FF9F1C"/>
+        <circle cx="200" cy="50" r="6" fill="#E9B949"/>
+        <circle cx="200" cy="200" r="28" stroke="#E9B949" opacity=".3"/>
+      </svg>
+    </section>
+    <section class="section" id="labs">
+      <div class="section-head"><div class="eyebrow">EXPLORE • DISCOVER • LEARN</div><h2>آزمایشگاه‌های فرانو</h2><p>علم را فقط نخوان؛ آن را تجربه کن.</p></div>
+      <div class="cards">
+        <article class="card"><div class="symbol">◎</div><span class="tag">ATOMIC PHYSICS</span><h3>ساختار اتم</h3><p>با اجزای سازنده اتم و ویژگی‌های عناصر آشنا شو.</p></article>
+        <article class="card"><div class="symbol">◌</div><span class="tag">RADIOACTIVITY</span><h3>نیمه‌عمر</h3><p>مفهوم واپاشی پرتوزا را با یک مدل تعاملی یاد بگیر.</p></article>
+        <article class="card"><div class="symbol">✧</div><span class="tag">NUCLEAR ENERGY</span><h3>انرژی هسته‌ای</h3><p>با کاربردهای صلح‌آمیز علم هسته‌ای آشنا شو.</p></article>
+      </div>
+    </section>
+    <section class="section" id="learn">
+      <div class="section-head"><div class="eyebrow">KNOWLEDGE FOR TOMORROW</div><h2>دانش، آغاز آینده است</h2><p>از پرسش‌های کوچک تا کشف‌های بزرگ.</p></div>
+    </section>
+  </main>
+  <footer><span>FARANO | فرانو</span><span>پلتفرم آموزشی علوم و فناوری</span><span>© 2026 FARANO</span></footer>
+</body>
+</html>
