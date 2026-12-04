@@ -1,0 +1,142 @@
+/* ==== فایل استایل اصلی فرانو ==== */
+:root {
+    --bg-main: #020705;
+    --bg-secondary: #07130F;
+    --surface: #0B1C16;
+    --emerald: #00D68F;
+    --neon: #42F5B0;
+    --gold: #D7AD45;
+    --text-main: #F5F8F6;
+    --text-muted: #A5B5AC;
+    --border: #174B38;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo-text, .stat-number { font-family: 'Inter', 'Vazirmatn', sans-serif; }
+
+/* ==== هدر ==== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(2, 7, 5, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(23, 75, 56, 0.5);
+}
+
+.logo-container { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+    width: 40px; height: 40px;
+    border: 2px solid var(--emerald);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 15px rgba(0, 214, 143, 0.4);
+    font-size: 1.2rem;
+}
+.logo-text { font-size: 1.5rem; font-weight: 800; color: var(--emerald); letter-spacing: 1px; }
+
+nav { display: none; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+.nav-links a:hover { color: var(--emerald); }
+
+.header-actions { display: flex; align-items: center; gap: 15px; }
+.search-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    color: var(--text-main);
+    display: flex; align-items: center; gap: 8px;
+}
+.search-box input {
+    background: transparent; border: none; color: var(--text-main);
+    outline: none; width: 120px; font-family: inherit; font-size: 0.85rem;
+}
+.icon-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-muted); width: 35px; height: 35px;
+    border-radius: 50%; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; transition: all 0.3s ease;
+}
+.icon-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+
+/* ==== کارت‌های شیشه‌ای ==== */
+.features-section { padding: 4rem 5%; position: relative; z-index: 2; margin-top: 80px; }
+.glass-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.glass-card {
+    background: rgba(11, 28, 22, 0.6);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(23, 75, 56, 0.6);
+    border-radius: 20px; padding: 2rem 1.5rem;
+    transition: all 0.4s ease; cursor: pointer;
+    position: relative; overflow: hidden;
+}
+.glass-card:hover {
+    transform: translateY(-5px); border-color: var(--emerald);
+    box-shadow: 0 10px 30px rgba(0, 214, 143, 0.1);
+}
+.card-icon {
+    width: 50px; height: 50px; background: rgba(0, 214, 143, 0.1);
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.5rem; color: var(--emerald);
+    margin-bottom: 1.5rem;
+}
+.glass-card h3 { font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--text-main); }
+.glass-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ==== فوتر ==== */
+footer {
+    background: var(--bg-secondary);
+    padding: 3rem 5% 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.footer-col h4 { color: var(--emerald); margin-bottom: 1rem; font-size: 1.1rem; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.5rem; }
+.footer-col ul li a {
+    color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+.footer-col ul li a:hover { color: var(--emerald); }
+.footer-bottom {
+    text-align: center; padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.85rem;
+}
+
+/* ==== ریسپانسیو ==== */
+@media (min-width: 768px) {
+    nav { display: block; }
+}
+@media (max-width: 767px) {
+    .search-box { display: none; }
+    .nav-links { display: none; }
+}
