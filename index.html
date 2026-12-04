@@ -20,12 +20,7 @@
             --border: #174B38;
         }
 
-        /* ==== تنظیمات پایه ==== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Vazirmatn', sans-serif;
@@ -35,9 +30,7 @@
             line-height: 1.6;
         }
 
-        h1, h2, h3, .logo-text, .stat-number {
-            font-family: 'Inter', 'Vazirmatn', sans-serif;
-        }
+        h1, h2, h3, .logo-text, .stat-number { font-family: 'Inter', 'Vazirmatn', sans-serif; }
 
         /* ==== نوار بالا (Header) ==== */
         header {
@@ -54,40 +47,19 @@
             border-bottom: 1px solid rgba(23, 75, 56, 0.5);
         }
 
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
+        .logo-container { display: flex; align-items: center; gap: 12px; }
         .logo-icon {
-            width: 40px;
-            height: 40px;
+            width: 40px; height: 40px;
             border: 2px solid var(--emerald);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             box-shadow: 0 0 15px rgba(0, 214, 143, 0.4);
+            font-size: 1.2rem;
         }
+        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--emerald); letter-spacing: 1px; }
 
-        .logo-text {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--emerald);
-            letter-spacing: 1px;
-        }
-
-        nav {
-            display: none; /* در موبایل مخفی است */
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
+        nav { display: none; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
         .nav-links a {
             color: var(--text-main);
             text-decoration: none;
@@ -95,56 +67,28 @@
             transition: color 0.3s ease;
             font-size: 0.95rem;
         }
+        .nav-links a:hover { color: var(--emerald); }
 
-        .nav-links a:hover {
-            color: var(--emerald);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
+        .header-actions { display: flex; align-items: center; gap: 15px; }
         .search-box {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 0.5rem 1rem;
             color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            display: flex; align-items: center; gap: 8px;
         }
-
         .search-box input {
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            outline: none;
-            width: 120px;
-            font-family: inherit;
-            font-size: 0.85rem;
+            background: transparent; border: none; color: var(--text-main);
+            outline: none; width: 120px; font-family: inherit; font-size: 0.85rem;
         }
-
         .icon-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
+            background: transparent; border: 1px solid var(--border);
+            color: var(--text-muted); width: 35px; height: 35px;
+            border-radius: 50%; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; transition: all 0.3s ease;
         }
-
-        .icon-btn:hover {
-            border-color: var(--emerald);
-            color: var(--emerald);
-        }
+        .icon-btn:hover { border-color: var(--emerald); color: var(--emerald); }
 
         /* ==== بخش هیرو (Hero) ==== */
         .hero {
@@ -153,164 +97,183 @@
             align-items: center;
             padding: 0 5%;
             position: relative;
-            background: radial-gradient(circle at 80% 50%, rgba(0, 214, 143, 0.08) 0%, transparent 50%),
+            background: radial-gradient(circle at 80% 50%, rgba(0, 214, 143, 0.1) 0%, transparent 50%),
                         radial-gradient(circle at 20% 80%, rgba(23, 75, 56, 0.3) 0%, transparent 40%);
             margin-top: 80px;
-        }
-
-        .hero-content {
-            max-width: 600px;
-            z-index: 2;
-        }
-
-        .hero-title-en {
-            font-size: 4rem;
-            font-weight: 800;
-            color: var(--emerald);
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            letter-spacing: 2px;
-            text-shadow: 0 0 20px rgba(0, 214, 143, 0.3);
-        }
-
-        .hero-title-fa {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.4;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-desc {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--emerald), var(--neon));
-            color: var(--bg-main);
-            padding: 1rem 2.5rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 214, 143, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 214, 143, 0.5);
-        }
-
-        /* تصویر پس‌زمینه هیرو (ساختار ساده) */
-        .hero-visual {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50%;
-            height: 100%;
-            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
-            background-size: cover;
-            mask-image: linear-gradient(to right, black 20%, transparent 80%);
-            -webkit-mask-image: linear-gradient(to right, black 20%, transparent 80%);
-            opacity: 0.6;
-            z-index: 1;
-        }
-
-        /* ==== کارت‌های شیشه‌ای (Glass Cards) ==== */
-        .features-section {
-            padding: 4rem 5%;
-            position: relative;
-            z-index: 2;
-        }
-
-        .glass-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .glass-card {
-            background: rgba(11, 28, 22, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(23, 75, 56, 0.6);
-            border-radius: 20px;
-            padding: 2rem 1.5rem;
-            transition: all 0.4s ease;
-            cursor: pointer;
-            position: relative;
             overflow: hidden;
         }
 
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 214, 143, 0.05), transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
+        .hero-content { max-width: 600px; z-index: 2; }
+        .hero-title-en {
+            font-size: 4rem; font-weight: 800; color: var(--emerald);
+            line-height: 1.1; margin-bottom: 1rem; letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 214, 143, 0.3);
+        }
+        .hero-title-fa {
+            font-size: 2.5rem; font-weight: 700; color: var(--text-main);
+            line-height: 1.4; margin-bottom: 1.5rem;
+        }
+        .hero-desc {
+            font-size: 1.1rem; color: var(--text-muted);
+            margin-bottom: 2rem; max-width: 500px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald), var(--neon));
+            color: var(--bg-main); padding: 1rem 2.5rem; border-radius: 30px;
+            text-decoration: none; font-weight: 700; font-size: 1.1rem;
+            display: inline-flex; align-items: center; gap: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 214, 143, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0, 214, 143, 0.5); }
+
+        /* تصویر پس‌زمینه هیرو */
+        .hero-visual {
+            position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            width: 55%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            mask-image: linear-gradient(to right, black 30%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, black 30%, transparent 100%);
+            opacity: 0.5; z-index: 1;
         }
 
+        /* ==== کارت‌های شیشه‌ای ==== */
+        .features-section { padding: 4rem 5%; position: relative; z-index: 2; }
+        .glass-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .glass-card {
+            background: rgba(11, 28, 22, 0.6);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(23, 75, 56, 0.6);
+            border-radius: 20px; padding: 2rem 1.5rem;
+            transition: all 0.4s ease; cursor: pointer;
+            position: relative; overflow: hidden;
+        }
         .glass-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--emerald);
+            transform: translateY(-5px); border-color: var(--emerald);
             box-shadow: 0 10px 30px rgba(0, 214, 143, 0.1);
         }
-
-        .glass-card:hover::before {
-            opacity: 1;
-        }
-
         .card-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(0, 214, 143, 0.1);
-            border-radius: 12px;
+            width: 50px; height: 50px; background: rgba(0, 214, 143, 0.1);
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.5rem; color: var(--emerald);
+            margin-bottom: 1.5rem;
+        }
+        .glass-card h3 { font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--text-main); }
+        .glass-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* ==== بخش شبیه‌سازی تعاملی (اتم متحرک) ==== */
+        .simulation-section {
+            padding: 4rem 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 214, 143, 0.05) 0%, transparent 60%);
+        }
+        .simulation-title {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+        .simulation-desc {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+        
+        /* انیمیشن اتم با CSS */
+        .atom-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+        }
+        .nucleus {
+            width: 40px; height: 40px;
+            background: radial-gradient(circle, var(--neon), var(--emerald));
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--emerald), 0 0 80px var(--emerald);
+            z-index: 10;
+            animation: pulse 2s infinite alternate;
+        }
+        .orbit {
+            position: absolute;
+            border: 1px dashed rgba(66, 245, 176, 0.4);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .orbit-1 { width: 150px; height: 150px; animation: rotate 4s linear infinite; }
+        .orbit-2 { width: 220px; height: 220px; animation: rotate 6s linear infinite reverse; }
+        .orbit-3 { width: 280px; height: 280px; animation: rotate 8s linear infinite; }
+        
+        .electron {
+            width: 12px; height: 12px;
+            background: var(--neon);
+            border-radius: 50%;
+            position: absolute;
+            top: -6px; left: 50%; transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--neon);
+        }
+        .orbit-1 .electron { top: 50%; left: -6px; transform: translateY(-50%); }
+        .orbit-2 .electron { top: 0; left: 50%; transform: translateX(-50%); }
+        .orbit-3 .electron { bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        @keyframes rotate { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes pulse { from { transform: scale(1); box-shadow: 0 0 40px var(--emerald); } to { transform: scale(1.1); box-shadow: 0 0 60px var(--neon); } }
+
+        /* ==== فوتر ==== */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 5% 1.5rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
             color: var(--emerald);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
         }
-
-        .glass-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-            color: var(--text-main);
-        }
-
-        .glass-card p {
-            font-size: 0.9rem;
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.5rem; }
+        .footer-col ul li a {
             color: var(--text-muted);
-            line-height: 1.6;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-col ul li a:hover { color: var(--emerald); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
-        /* ==== ریسپانسیو (Responsive) ==== */
+        /* ==== ریسپانسیو ==== */
         @media (min-width: 768px) {
             nav { display: block; }
             .hero-title-en { font-size: 5rem; }
             .hero-title-fa { font-size: 3rem; }
         }
-
         @media (max-width: 767px) {
-            .hero { flex-direction: column; justify-content: center; text-align: center; }
+            .hero { flex-direction: column; justify-content: center; text-align: center; padding-top: 100px; }
             .hero-visual { width: 100%; height: 50%; top: auto; bottom: 0; opacity: 0.3; mask-image: linear-gradient(to top, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(to top, black 0%, transparent 100%); }
             .hero-title-en { font-size: 3.5rem; }
             .hero-title-fa { font-size: 2rem; }
             .btn-primary { margin: 0 auto; }
-            .search-box input { width: 80px; }
+            .search-box { display: none; } /* توی موبایل جستجو مخفی بشه */
+            .nav-links { display: none; } /* در موبایل منو مخفی بشه فعلا */
         }
     </style>
 </head>
@@ -338,7 +301,7 @@
         <div class="header-actions">
             <div class="search-box">
                 <span>🔍</span>
-                <input type="text" placeholder="جستجو در سایت...">
+                <input type="text" placeholder="جستجو...">
             </div>
             <button class="icon-btn">🌙</button>
             <button class="icon-btn">👤</button>
@@ -356,7 +319,7 @@
         <div class="hero-visual"></div>
     </section>
 
-    <!-- بخش کارت‌های شیشه‌ای -->
+    <!-- کارت‌های شیشه‌ای -->
     <section class="features-section">
         <div class="glass-grid">
             <div class="glass-card">
@@ -381,6 +344,48 @@
             </div>
         </div>
     </section>
+
+    <!-- بخش شبیه‌سازی تعاملی -->
+    <section class="simulation-section">
+        <h2 class="simulation-title">شبیه‌سازی تعاملی</h2>
+        <p class="simulation-desc">ساختار اتم را به صورت زنده مشاهده کنید. الکترون‌ها در مدارهای خود در حال چرخش هستند.</p>
+        
+        <div class="atom-container">
+            <div class="nucleus"></div>
+            <div class="orbit orbit-1"><div class="electron"></div></div>
+            <div class="orbit orbit-2"><div class="electron"></div></div>
+            <div class="orbit orbit-3"><div class="electron"></div></div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>FARANO</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">اکوسیستم آموزشی علوم و فناوری هسته‌ای.</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="#">آکادمی علمی</a></li>
+                    <li><a href="#">آزمایشگاه مجازی</a></li>
+                    <li><a href="#">آزمون‌ها</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>منابع</h4>
+                <ul>
+                    <li><a href="#">کتابخانه دیجیتال</a></li>
+                    <li><a href="#">مرکز داده</a></li>
+                    <li><a href="#">مقالات</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>تمامی حقوق محفوظ است © 2025 FARANO</p>
+        </div>
+    </footer>
 
 </body>
 </html>
