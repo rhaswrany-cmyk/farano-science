@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05090B">
+
+  <title>جهان اتم | FARANO</title>
+
+  <meta name="description" content="سفری تعاملی به جهان اتم؛ آشنایی با پروتون، نوترون، الکترون، عدد اتمی، ایزوتوپ‌ها و ساختار ماده در فرانو.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* ATOM PAGE — LOCAL DESIGN */
+
+    .atom-hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 30px;
+      padding-top: 65px;
+    }
+
+    .atom-hero h1 {
+      font-size: clamp(38px,5vw,65px);
+      line-height: 1.5;
+      margin: 20px 0;
+      font-weight: 900;
+    }
+
+    .atom-hero h1 span {
+      color: var(--gold);
+    }
+
+    .atom-hero p {
+      color: var(--muted);
+      line-height: 2.3;
+      font-size: 14px;
+    }
+
+    .atom-visual {
+      min-height: 410px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle,rgba(0,201,183,.09),transparent 65%),
+        rgba(11,23,25,.5);
+      overflow: hidden;
+    }
+
+    .atom-visual::before,
+    .atom-visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(0,201,183,.12);
+      border-radius: 50%;
+      width: 280px;
+      height: 280px;
+    }
+
+    .atom-visual::after {
+      width: 350px;
+      height: 350px;
+      border-color: rgba(233,185,73,.09);
+    }
+
+    .atom-svg {
+      width: min(90%,390px);
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .atom-orbit {
+      fill: none;
+      stroke: #00c9b7;
+      stroke-width: 2;
+      opacity: .7;
+    }
+
+    .atom-orbit.second {
+      stroke: #e9b949;
+    }
+
+    .atom-core {
+      fill: #e9b949;
+      filter: drop-shadow(0 0 14px #e9b949);
+    }
+
+    .atom-electron {
+      fill: #00c9b7;
+      filter: drop-shadow(0 0 8px #00c9b7);
+    }
+
+    .atom-info {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .particle-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--panel);
+    }
+
+    .particle-symbol {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      margin-bottom: 13px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .particle-card h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .particle-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .proton .particle-symbol {
+      color: var(--gold);
+      background: rgba(233,185,73,.1);
+    }
+
+    .neutron .particle-symbol {
+      color: var(--teal);
+      background: rgba(0,201,183,.1);
+    }
+
+    .electron .particle-symbol {
+      color: #a5b5ff;
+      background: rgba(120,140,255,.1);
+    }
+
+    .science-panel {
+      padding: 30px;
+      background: linear-gradient(145deg,#102124,#081113);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .science-panel h3 {
+      font-size: 21px;
+      margin-bottom: 13px;
+    }
+
+    .science-panel p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.3;
+    }
+
+    .formula-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line-gold);
+      background: rgba(233,185,73,.05);
+      color: var(--gold-light);
+      direction: ltr;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .fact {
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(0,201,183,.045);
+      border: 1px solid var(--line-teal);
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--teal);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .periodic-table {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .element {
+      padding: 13px 8px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0b1719;
+      transition: .25s ease;
+    }
+
+    .element:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .element small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .element strong {
+      display: block;
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .element span {
+      color: var(--white);
+      font-size: 11px;
+    }
+
+    .isotope-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    .isotope-table th,
+    .isotope-table td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .isotope-table th {
+      color: var(--gold);
+      background: rgba(233,185,73,.05);
+    }
+
+    .isotope-table td {
+      color: var(--muted);
+    }
+
+    .quiz-atom {
+      max-width: 750px;
+      margin-inline: auto;
+    }
+
+    .quiz-atom button {
+      font-family: inherit;
+    }
+
+    .atom-question {
+      color: var(--white);
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .atom-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .atom-options button {
+      padding: 13px;
+      text-align: right;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      color: var(--white);
+      background: #0b1719;
+      transition: .2s;
+    }
+
+    .atom-options button:hover {
+      border-color: var(--teal);
+    }
+
+    .atom-options button.correct {
+      border-color: #36c98b;
+      background: rgba(54,201,139,.12);
+    }
+
+    .atom-options button.wrong {
+      border-color: #e87979;
+      background: rgba(232,121,121,.12);
+    }
+
+    .atom-feedback {
+      min-height: 35px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    .atom-next {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .source-note {
+      padding: 20px;
+      border-right: 3px solid var(--gold);
+      background: rgba(233,185,73,.045);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2.2;
+    }
+
+    @media(max-width:800px) {
+      .atom-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .atom-visual {
+        min-height: 340px;
+      }
+
+      .atom-info {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:480px) {
+      .periodic-table {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .science-panel {
+        padding: 20px;
+      }
+
+      .isotope-table {
+        font-size: 11px;
+      }
+
+      .isotope-table th,
+      .isotope-table td {
+        padding: 10px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="../index.html" class="brand">
+      <span class="brand-mark">✦</span>
+      FARANO
+    </a>
+
+    <nav id="nav">
+      <a href="../index.html">خانه</a>
+      <a href="#structure">ساختار اتم</a>
+      <a href="#particles">ذرات بنیادی</a>
+      <a href="#isotopes">ایزوتوپ‌ها</a>
+      <a href="#atom-quiz">آزمون</a>
+    </nav>
+
+    <a href="../index.html" class="nav-cta">بازگشت به فرانو</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">
+      ☰
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="container atom-hero">
+
+    <div>
+
+      <div class="eyebrow">
+        <span class="dot"></span>
+        FARANO SCIENCE • ATOMIC WORLD
+      </div>
+
+      <h1>
+        به جهان
+        <span>اتم</span>
+        خوش آمدی
+      </h1>
+
+      <p>
+        در پشت هر ماده‌ای که می‌بینی، جهانی شگفت‌انگیز از ذرات
+        بسیار کوچک وجود دارد. اتم، یکی از بنیادی‌ترین واحدهای
+        سازنده ماده است. در این بخش، ساختار اتم را از نزدیک
+        بررسی می‌کنیم و با اجزای اصلی آن آشنا می‌شویم.
+      </p>
+
+      <div class="actions">
+        <a href="#structure" class="primary">شروع سفر علمی</a>
+        <a href="#atom-quiz" class="secondary">آزمون دانش</a>
+      </div>
+
+      <div class="hero-note">
+        <div>
+          <b>۳</b>
+          ذره اصلی در مدل ساده اتم
+        </div>
+        <div>
+          <b>∞</b>
+          پرسش برای کشف جهان ماده
+        </div>
+      </div>
+
+    </div>
+
+    <div class="atom-visual">
+
+      <svg class="atom-svg" viewBox="0 0 400 400" role="img" aria-label="تصویر آموزشی شماتیک ساختار اتم">
+
+        <ellipse class="atom-orbit" cx="200" cy="200" rx="150" ry="58"
+          transform="rotate(35 200 200)"/>
+
+        <ellipse class="atom-orbit second" cx="200" cy="200" rx="150" ry="58"
+          transform="rotate(-35 200 200)"/>
+
+        <ellipse class="atom-orbit" cx="200" cy="200" rx="150" ry="58"
+          transform="rotate(90 200 200)"/>
+
+        <circle class="atom-core" cx="200" cy="200" r="19"/>
+        <circle class="atom-core" cx="185" cy="190" r="10"/>
+        <circle class="atom-core" cx="216" cy="189" r="10"/>
+        <circle fill="#00c9b7" cx="190" cy="214" r="9"/>
+        <circle fill="#00c9b7" cx="211" cy="211" r="9"/>
+
+        <circle class="atom-electron" cx="310" cy="160" r="7"/>
+        <circle class="atom-electron" cx="95" cy="236" r="7"/>
+        <circle class="atom-electron" cx="200" cy="50" r="7"/>
+
+      </svg>
+
+    </div>
+
+  </section>
+
+  <!-- STRUCTURE -->
+
+  <section id="structure" class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">01 / ATOMIC STRUCTURE</div>
+        <h2>ساختار اتم چگونه است؟</h2>
+      </div>
+
+      <p>
+        اتم از یک هسته مرکزی و الکترون‌هایی تشکیل شده است
+        که در ناحیه پیرامون هسته حضور دارند.
+      </p>
+    </div>
+
+    <div class="science-panel">
+
+      <h3>هسته و ناحیه الکترونی</h3>
+
+      <p>
+        هسته اتم در مرکز قرار دارد و شامل پروتون‌ها و نوترون‌هاست.
+        بیشتر جرم اتم در هسته متمرکز است. الکترون‌ها در ناحیه‌ای
+        پیرامون هسته توزیع می‌شوند که در مدل‌های علمی با مفهوم
+        اوربیتال و احتمال حضور توصیف می‌شود.
+      </p>
+
+      <div class="formula-box">
+        A = Z + N
+      </div>
+
+      <p>
+        در این رابطه، A عدد جرمی، Z تعداد پروتون‌ها و N تعداد
+        نوترون‌هاست.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- PARTICLES -->
+
+  <section id="particles" class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">02 / SUBATOMIC PARTICLES</div>
+        <h2>سه ذره مهم در مدل ساده اتم</h2>
+      </div>
+    </div>
+
+    <div class="atom-info">
+
+      <article class="particle-card proton">
+
+        <div class="particle-symbol">+</div>
+
+        <h3>پروتون</h3>
+
+        <p>
+          پروتون ذره‌ای با بار الکتریکی مثبت است که در هسته اتم
+          قرار دارد. تعداد پروتون‌ها هویت عنصر شیمیایی را مشخص می‌کند.
+        </p>
+
+      </article>
+
+      <article class="particle-card neutron">
+
+        <div class="particle-symbol">0</div>
+
+        <h3>نوترون</h3>
+
+        <p>
+          نوترون بار الکتریکی ندارد و همراه پروتون‌ها در هسته قرار
+          می‌گیرد. تعداد نوترون‌ها می‌تواند در ایزوتوپ‌های یک عنصر
+          متفاوت باشد.
+        </p>
+
+      </article>
+
+      <article class="particle-card electron">
+
+        <div class="particle-symbol">−</div>
+
+        <h3>الکترون</h3>
+
+        <p>
+          الکترون ذره‌ای با بار منفی است. الکترون‌ها در ویژگی‌های
+          شیمیایی اتم و تشکیل پیوندهای شیمیایی نقش مهمی دارند.
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ATOMIC NUMBER -->
+
+  <section class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">03 / ATOMIC NUMBER</div>
+        <h2>عدد اتمی؛ شناسه هر عنصر</h2>
+      </div>
+    </div>
+
+    <div class="fact-grid">
+
+      <div class="fact">
+        <strong>عدد اتمی (Z)</strong>
+        <span>
+          تعداد پروتون‌های موجود در هسته یک اتم را نشان می‌دهد.
+        </span>
+      </div>
+
+      <div class="fact">
+        <strong>عدد جرمی (A)</strong>
+        <span>
+          مجموع تعداد پروتون‌ها و نوترون‌های هسته است.
+        </span>
+      </div>
+
+      <div class="fact">
+        <strong>اتم خنثی</strong>
+        <span>
+          در اتم خنثی، تعداد الکترون‌ها با تعداد پروتون‌ها برابر است.
+        </span>
+      </div>
+
+      <div class="fact">
+        <strong>یون</strong>
+        <span>
+          اتم یا گروهی از اتم‌ها که به دلیل تغییر تعداد الکترون‌ها
+          دارای بار الکتریکی شده‌اند.
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ELEMENT EXAMPLES -->
+
+  <section class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">04 / ELEMENT EXPLORER</div>
+        <h2>چند عنصر آشنا</h2>
+      </div>
+
+      <p>
+        هر عنصر با عدد اتمی مشخص خود از دیگر عناصر متمایز می‌شود.
+      </p>
+    </div>
+
+    <div class="periodic-table">
+
+      <div class="element">
+        <small>۱</small>
+        <strong>H</strong>
+        <span>هیدروژن</span>
+      </div>
+
+      <div class="element">
+        <small>۲</small>
+        <strong>He</strong>
+        <span>هلیم</span>
+      </div>
+
+      <div class="element">
+        <small>۶</small>
+        <strong>C</strong>
+        <span>کربن</span>
+      </div>
+
+      <div class="element">
+        <small>۷</small>
+        <strong>N</strong>
+        <span>نیتروژن</span>
+      </div>
+
+      <div class="element">
+        <small>۸</small>
+        <strong>O</strong>
+        <span>اکسیژن</span>
+      </div>
+
+      <div class="element">
+        <small>۱۱</small>
+        <strong>Na</strong>
+        <span>سدیم</span>
+      </div>
+
+      <div class="element">
+        <small>۱۷</small>
+        <strong>Cl</strong>
+        <span>کلر</span>
+      </div>
+
+      <div class="element">
+        <small>۲۶</small>
+        <strong>Fe</strong>
+        <span>آهن</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ISOTOPES -->
+
+  <section id="isotopes" class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">05 / ISOTOPES</div>
+        <h2>ایزوتوپ‌ها؛ یک عنصر، جرم‌های متفاوت</h2>
+      </div>
+    </div>
+
+    <div class="science-panel">
+
+      <h3>ایزوتوپ چیست؟</h3>
+
+      <p>
+        ایزوتوپ‌ها اتم‌های یک عنصر هستند که تعداد پروتون یکسان،
+        اما تعداد نوترون متفاوت دارند. به همین دلیل عدد جرمی آن‌ها
+        متفاوت است.
+      </p>
+
+      <table class="isotope-table">
+
+        <thead>
+          <tr>
+            <th>ایزوتوپ</th>
+            <th>پروتون</th>
+            <th>نوترون</th>
+            <th>عدد جرمی</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>کربن-۱۲</td>
+            <td>۶</td>
+            <td>۶</td>
+            <td>۱۲</td>
+          </tr>
+
+          <tr>
+            <td>کربن-۱۳</td>
+            <td>۶</td>
+            <td>۷</td>
+            <td>۱۳</td>
+          </tr>
+
+          <tr>
+            <td>کربن-۱۴</td>
+            <td>۶</td>
+            <td>۸</td>
+            <td>۱۴</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+      <div class="formula-box">
+        Number of neutrons = A − Z
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SCIENTIFIC IMPORTANCE -->
+
+  <section class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">06 / WHY ATOMS MATTER</div>
+        <h2>چرا شناخت اتم اهمیت دارد؟</h2>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-icon">⚛</div>
+        <h3>شناخت ماده</h3>
+        <p>
+          شناخت ساختار اتم به ما کمک می‌کند ویژگی‌های مواد و
+          رفتار آن‌ها را بهتر درک کنیم.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">✧</div>
+        <h3>شیمی و پیوندها</h3>
+        <p>
+          آرایش الکترون‌ها در شکل‌گیری پیوندهای شیمیایی و
+          واکنش‌های مواد نقش دارد.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">◈</div>
+        <h3>فناوری‌های نوین</h3>
+        <p>
+          بسیاری از فناوری‌های پزشکی، الکترونیکی و علمی
+          بر شناخت ساختار ماده تکیه دارند.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- QUIZ -->
+
+  <section id="atom-quiz" class="lab">
+
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <div class="kicker">07 / KNOWLEDGE CHALLENGE</div>
+          <h2>آزمون جهان اتم</h2>
+        </div>
+
+        <p>
+          آموخته‌هایت را بررسی کن و دانش خود را به چالش بکش.
+        </p>
+      </div>
+
+      <div class="science-panel quiz-atom">
+
+        <div class="tag" id="atom-question-number">
+          سؤال ۱ از ۵
+        </div>
+
+        <div class="atom-question" id="atom-question">
+          عدد اتمی یک عنصر نشان‌دهنده چیست؟
+        </div>
+
+        <div class="atom-options" id="atom-options">
+
+          <button type="button" data-answer="0">
+            تعداد نوترون‌ها
+          </button>
+
+          <button type="button" data-answer="1">
+            تعداد پروتون‌ها
+          </button>
+
+          <button type="button" data-answer="2">
+            تعداد لایه‌ها
+          </button>
+
+          <button type="button" data-answer="3">
+            جرم اتم
+          </button>
+
+        </div>
+
+        <div class="atom-feedback" id="atom-feedback"></div>
+
+        <button class="primary atom-next" id="atom-next" type="button">
+          سؤال بعدی
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SOURCES -->
+
+  <section class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="kicker">08 / SCIENTIFIC REFERENCES</div>
+        <h2>منابع و مطالعه بیشتر</h2>
+      </div>
+    </div>
+
+    <div class="source-note">
+
+      مطالب این صفحه بر پایه مفاهیم پایه فیزیک و شیمی اتمی
+      تنظیم شده‌اند. برای مطالعه دقیق‌تر می‌توانی به منابع علمی زیر
+      مراجعه کنی:
+
+      <ul style="margin:12px 20px 0 0">
+
+        <li>
+          <a href="https://www.iaea.org/" target="_blank" rel="noopener noreferrer">
+            آژانس بین‌المللی انرژی اتمی
+          </a>
+        </li>
+
+        <li>
+          <a href="https://iupac.org/" target="_blank" rel="noopener noreferrer">
+            اتحادیه بین‌المللی شیمی محض و کاربردی
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.nist.gov/" target="_blank" rel="noopener noreferrer">
+            مؤسسه ملی استاندارد و فناوری آمریکا
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </section>
+
+  <!-- NEXT PAGE -->
+
+  <section class="container">
+
+    <div class="science-panel" style="text-align:center">
+
+      <div class="kicker">YOUR NEXT DISCOVERY</div>
+
+      <h2 style="font-size:27px;margin:12px 0">
+        سفر علمی تو ادامه دارد...
+      </h2>
+
+      <p>
+        حالا که با ساختار اتم آشنا شدی، آماده‌ای وارد دنیای
+        فیزیک هسته‌ای شوی؟
+      </p>
+
+      <div class="actions" style="justify-content:center">
+
+        <a href="./nuclear-physics.html" class="primary">
+          ورود به فیزیک هسته‌ای
+        </a>
+
+        <a href="../index.html" class="secondary">
+          صفحه اصلی فرانو
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <div class="container footer-row">
+
+    <div>
+      <div class="footer-brand">FARANO</div>
+      <div>فراتر از دانش امروز</div>
+    </div>
+
+    <div>
+      یک جهان کوچک؛ بی‌نهایت پرسش بزرگ.
+    </div>
+
+    <div>
+      © 2026 FARANO
+    </div>
+
+  </div>
+
+</footer>
+
+<script src="../app.js" defer></script>
+
+<script>
+/* =========================================================
+   FARANO — ATOM PAGE QUIZ
+========================================================= */
+
+(() => {
+
+  const questions = [
+    {
+      question: "عدد اتمی یک عنصر نشان‌دهنده چیست؟",
+      options: [
+        "تعداد نوترون‌ها",
+        "تعداد پروتون‌ها",
+        "تعداد لایه‌ها",
+        "جرم اتم"
+      ],
+      answer: 1,
+      explanation: "عدد اتمی برابر تعداد پروتون‌های هسته است."
+    },
+
+    {
+      question: "کدام ذره بار الکتریکی منفی دارد؟",
+      options: [
+        "پروتون",
+        "نوترون",
+        "الکترون",
+        "هسته"
+      ],
+      answer: 2,
+      explanation: "الکترون دارای بار الکتریکی منفی است."
+    },
+
+    {
+      question: "نوترون در کدام بخش اتم قرار دارد؟",
+      options: [
+        "هسته",
+        "ناحیه الکترونی",
+        "بیرون اتم",
+        "لایه شیمیایی"
+      ],
+      answer: 0,
+      explanation: "نوترون همراه پروتون‌ها در هسته اتم قرار دارد."
+    },
+
+    {
+      question: "ایزوتوپ‌های یک عنصر چه تفاوتی دارند؟",
+      options: [
+        "تعداد پروتون",
+        "تعداد نوترون",
+        "هویت عنصر",
+        "عدد اتمی"
+      ],
+      answer: 1,
+      explanation: "ایزوتوپ‌ها تعداد پروتون یکسان و تعداد نوترون متفاوت دارند."
+    },
+
+    {
+      question: "عدد جرمی از مجموع کدام ذرات به دست می‌آید؟",
+      options: [
+        "الکترون و پروتون",
+        "الکترون و نوترون",
+        "پروتون و نوترون",
+        "فقط نوترون"
+      ],
+      answer: 2,
+      explanation: "عدد جرمی برابر مجموع تعداد پروتون‌ها و نوترون‌هاست."
+    }
+  ];
+
+  const questionElement =
+    document.getElementById("atom-question");
+
+  const numberElement =
+    document.getElementById("atom-question-number");
+
+  const optionsElement =
+    document.getElementById("atom-options");
+
+  const feedbackElement =
+    document.getElementById("atom-feedback");
+
+  const nextButton =
+    document.getElementById("atom-next");
+
+  if (
+    !questionElement ||
+    !numberElement ||
+    !optionsElement ||
+    !feedbackElement ||
+    !nextButton
+  ) return;
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+
+    const question = questions[current];
+
+    answered = false;
+
+    numberElement.textContent =
+      `سؤال ${current + 1} از ${questions.length}`;
+
+    questionElement.textContent =
+      question.question;
+
+    feedbackElement.textContent = "";
+
+    optionsElement.innerHTML = "";
+
+    nextButton.style.display = "none";
+
+    question.options.forEach((option, index) => {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = option;
+
+      button.addEventListener("click", () => {
+        checkAnswer(index, button);
+      });
+
+      optionsElement.appendChild(button);
+
+    });
+
+  }
+
+  function checkAnswer(index, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const question = questions[current];
+
+    const buttons = [
+      ...optionsElement.querySelectorAll("button")
+    ];
+
+    buttons.forEach(button => {
+      button.disabled = true;
+    });
+
+    if (index === question.answer) {
+
+      score++;
+
+      selectedButton.classList.add("correct");
+
+      feedbackElement.textContent =
+        "پاسخ درست است! " + question.explanation;
+
+    } else {
+
+      selectedButton.classList.add("wrong");
+
+      buttons[question.answer].classList.add("correct");
+
+      feedbackElement.textContent =
+        "پاسخ صحیح را یاد بگیر: " + question.explanation;
+
+    }
+
+    nextButton.style.display = "inline-flex";
+
+    nextButton.textContent =
+      current === questions.length - 1
+        ? "مشاهده نتیجه"
+        : "سؤال بعدی";
+
+  }
+
+  function finishQuiz() {
+
+    const percentage =
+      Math.round((score / questions.length) * 100);
+
+    numberElement.textContent = "آزمون پایان یافت";
+
+    questionElement.textContent =
+      `امتیاز تو: ${score} از ${questions.length}`;
+
+    optionsElement.innerHTML = "";
+
+    feedbackElement.textContent =
+      `درصد پاسخ‌های صحیح: ${percentage}٪`;
+
+    nextButton.textContent = "تکرار آزمون";
+
+  }
+
+  nextButton.addEventListener("click", () => {
+
+    if (!answered && current < questions.length) return;
+
+    if (current === questions.length - 1) {
+
+      if (nextButton.textContent === "تکرار آزمون") {
+        current = 0;
+        score = 0;
+        renderQuestion();
+        return;
+      }
+
+      finishQuiz();
+      current = questions.length;
+      return;
+
+    }
+
+    if (current >= questions.length) return;
+
+    current++;
+
+    renderQuestion();
+
+  });
+
+  renderQuestion();
+
+})();
+</script>
+
+</body>
+</html>
