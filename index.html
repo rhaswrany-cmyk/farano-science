@@ -1,1073 +1,386 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05090b">
-  <meta name="description" content="FARANO؛ پلتفرم تعاملی آموزش علم اتم، فیزیک هسته‌ای و فناوری‌های هسته‌ای صلح‌آمیز">
-  <meta name="author" content="FARANO">
-  <title>فرانو | FARANO — فراتر از دانش امروز</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FARANO | دروازه‌ای به دنیای علم و انرژی هسته‌ای</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==== متغیرهای رنگی فرانو ==== */
+        :root {
+            --bg-main: #020705;
+            --bg-secondary: #07130F;
+            --surface: #0B1C16;
+            --emerald: #00D68F;
+            --neon: #42F5B0;
+            --gold: #D7AD45;
+            --text-main: #F5F8F6;
+            --text-muted: #A5B5AC;
+            --border: #174B38;
+        }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        /* ==== تنظیمات پایه ==== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <link rel="stylesheet" href="style.css">
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-text, .stat-number {
+            font-family: 'Inter', 'Vazirmatn', sans-serif;
+        }
+
+        /* ==== نوار بالا (Header) ==== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(2, 7, 5, 0.85);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(23, 75, 56, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 214, 143, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--emerald);
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: none; /* در موبایل مخفی است */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--emerald);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            outline: none;
+            width: 120px;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        /* ==== بخش هیرو (Hero) ==== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            background: radial-gradient(circle at 80% 50%, rgba(0, 214, 143, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(23, 75, 56, 0.3) 0%, transparent 40%);
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-title-en {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--emerald);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 214, 143, 0.3);
+        }
+
+        .hero-title-fa {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald), var(--neon));
+            color: var(--bg-main);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 214, 143, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 214, 143, 0.5);
+        }
+
+        /* تصویر پس‌زمینه هیرو (ساختار ساده) */
+        .hero-visual {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            mask-image: linear-gradient(to right, black 20%, transparent 80%);
+            -webkit-mask-image: linear-gradient(to right, black 20%, transparent 80%);
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        /* ==== کارت‌های شیشه‌ای (Glass Cards) ==== */
+        .features-section {
+            padding: 4rem 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            background: rgba(11, 28, 22, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(23, 75, 56, 0.6);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 214, 143, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--emerald);
+            box-shadow: 0 10px 30px rgba(0, 214, 143, 0.1);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 214, 143, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
+        }
+
+        .glass-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .glass-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==== ریسپانسیو (Responsive) ==== */
+        @media (min-width: 768px) {
+            nav { display: block; }
+            .hero-title-en { font-size: 5rem; }
+            .hero-title-fa { font-size: 3rem; }
+        }
+
+        @media (max-width: 767px) {
+            .hero { flex-direction: column; justify-content: center; text-align: center; }
+            .hero-visual { width: 100%; height: 50%; top: auto; bottom: 0; opacity: 0.3; mask-image: linear-gradient(to top, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(to top, black 0%, transparent 100%); }
+            .hero-title-en { font-size: 3.5rem; }
+            .hero-title-fa { font-size: 2rem; }
+            .btn-primary { margin: 0 auto; }
+            .search-box input { width: 80px; }
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- =========================
-     HEADER / NAVIGATION
-========================= -->
-
-<header>
-  <div class="container nav">
-
-    <a class="brand" href="#home" aria-label="صفحه اصلی فرانو">
-      <span class="brand-mark">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <ellipse cx="20" cy="20" rx="17" ry="7"
-            stroke="currentColor" transform="rotate(45 20 20)"/>
-          <ellipse cx="20" cy="20" rx="17" ry="7"
-            stroke="#00c9b7" transform="rotate(-45 20 20)"/>
-          <ellipse cx="20" cy="20" rx="17" ry="7"
-            stroke="#e9b949" transform="rotate(90 20 20)"/>
-          <circle cx="20" cy="20" r="3.5" fill="#e9b949"/>
-        </svg>
-      </span>
-      FARANO
-    </a>
-
-    <nav id="nav" aria-label="منوی اصلی">
-      <a href="#home">خانه</a>
-      <a href="#discover">جهان علم</a>
-      <a href="#atom">جهان اتم</a>
-      <a href="#lab">آزمایشگاه</a>
-      <a href="#applications">کاربردها</a>
-      <a href="#academy">آکادمی</a>
-      <a href="#sources">منابع</a>
-    </nav>
-
-    <a class="nav-cta" href="#discover">شروع کاوش ↗</a>
-
-    <button class="menu-btn" id="menuBtn"
-      aria-label="باز کردن منو" aria-expanded="false">
-      ☰
-    </button>
-
-  </div>
-</header>
-
-
-<main>
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section class="container hero" id="home">
-
-  <div>
-
-    <div class="eyebrow">
-      <span class="dot"></span>
-      پلتفرم تعاملی علم و فناوری
-    </div>
-
-    <h1>
-      فراتر از<br>
-      <span>دانش امروز.</span>
-    </h1>
-
-    <p>
-      به فرانو خوش آمدید؛ سفری علمی به جهان شگفت‌انگیز اتم،
-      فیزیک هسته‌ای و فناوری‌های صلح‌آمیز.
-      اینجا دانش فقط خوانده نمی‌شود؛ کشف، تجربه و تحلیل می‌شود.
-    </p>
-
-    <div class="actions">
-      <a class="primary" href="#discover">
-        ورود به جهان علم ↗
-      </a>
-
-      <a class="secondary" href="#lab">
-        ورود به آزمایشگاه
-      </a>
-    </div>
-
-    <div class="hero-note">
-      <div>
-        <b>۰۱</b>
-        علم را بشناس
-      </div>
-
-      <div>
-        <b>۰۲</b>
-        تجربه کن
-      </div>
-
-      <div>
-        <b>۰۳</b>
-        آینده را بساز
-      </div>
-    </div>
-
-  </div>
-
-
-  <div class="atom-stage">
-
-    <div class="atom">
-
-      <svg viewBox="0 0 400 400"
-        aria-label="نمایش مفهومی ساختار اتم">
-
-        <defs>
-          <radialGradient id="coreGlow">
-            <stop offset="0%" stop-color="#fff2b5"/>
-            <stop offset="45%" stop-color="#e9b949"/>
-            <stop offset="100%" stop-color="#ff9f1c"/>
-          </radialGradient>
-        </defs>
-
-        <ellipse class="orbit"
-          cx="200" cy="200" rx="165" ry="62"
-          transform="rotate(35 200 200)"/>
-
-        <ellipse class="orbit gold"
-          cx="200" cy="200" rx="165" ry="62"
-          transform="rotate(-35 200 200)"/>
-
-        <ellipse class="orbit"
-          cx="200" cy="200" rx="165" ry="62"
-          transform="rotate(90 200 200)"/>
-
-        <circle cx="200" cy="200" r="22"
-          fill="url(#coreGlow)" opacity=".12"/>
-
-        <circle class="nucleus"
-          cx="200" cy="200" r="12"/>
-
-        <circle class="electron"
-          cx="91" cy="116" r="6"/>
-
-        <circle class="electron"
-          cx="350" cy="200" r="6"/>
-
-        <circle class="electron"
-          cx="200" cy="35" r="6"/>
-
-      </svg>
-
-    </div>
-
-    <div class="atom-caption">
-      <b>جهان در مقیاس اتم</b>
-      هر کشف بزرگ، با یک پرسش آغاز می‌شود.
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     PLATFORM INTRODUCTION
-========================= -->
-
-<section id="platform">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">WELCOME TO FARANO</div>
-        <h2>دانش، فراتر از مرزهای معمول</h2>
-      </div>
-
-      <p>
-        فرانو بستری برای یادگیری تعاملی، کشف مفاهیم علمی
-        و آشنایی با فناوری‌هایی است که آینده جهان را شکل می‌دهند.
-      </p>
-    </div>
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">⚛</div>
-        <h3>یادگیری علمی</h3>
-        <p>
-          مفاهیم بنیادی فیزیک اتمی و هسته‌ای را
-          مرحله‌به‌مرحله و با زبان روشن یاد بگیر.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">◉</div>
-        <h3>تجربه تعاملی</h3>
-        <p>
-          با مدل‌ها، نمودارها و شبیه‌سازهای آموزشی
-          مفاهیم علمی را بهتر درک کن.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">✧</div>
-        <h3>تفکر پژوهشی</h3>
-        <p>
-          پرسش مطرح کن، داده‌ها را تحلیل کن
-          و با منابع علمی معتبر آشنا شو.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     SCIENCE DISCOVERY
-========================= -->
-
-<section id="discover">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">EXPLORE THE UNKNOWN</div>
-        <h2>دروازه‌های دانش</h2>
-      </div>
-
-      <p>
-        مسیر کاوش خود را انتخاب کن؛
-        از ساختار کوچک‌ترین ذرات تا فناوری‌های پیشرفته.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">⚛</div>
-        <h3>جهان اتم</h3>
-        <p>
-          ساختار اتم، ذرات زیراتمی، ایزوتوپ‌ها
-          و مفاهیم بنیادی دنیای ماده.
-        </p>
-        <a href="#atom">ورود به جهان اتم ←</a>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">◷</div>
-        <h3>فیزیک هسته‌ای</h3>
-        <p>
-          آشنایی با پرتوزایی، واپاشی هسته‌ای،
-          نیمه‌عمر و انرژی پیوندی.
-        </p>
-        <a href="#nuclear">کشف فیزیک هسته‌ای ←</a>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">⌁</div>
-        <h3>انرژی هسته‌ای</h3>
-        <p>
-          شناخت اصول علمی انرژی هسته‌ای
-          و جایگاه آن در آینده انرژی جهان.
-        </p>
-        <a href="#applications">مشاهده کاربردها ←</a>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     ATOM SECTION
-========================= -->
-
-<section class="lab" id="atom">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">THE ATOMIC WORLD</div>
-        <h2>به دنیای اتم خوش آمدی</h2>
-      </div>
-
-      <p>
-        همه مواد اطراف ما از اتم‌ها تشکیل شده‌اند.
-        شناخت ساختار اتم، نقطه شروع فهم بسیاری از پدیده‌های طبیعی است.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">＋</div>
-        <h3>پروتون</h3>
-        <p>
-          ذره‌ای با بار الکتریکی مثبت که در هسته اتم قرار دارد.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">●</div>
-        <h3>نوترون</h3>
-        <p>
-          ذره‌ای بدون بار الکتریکی که همراه پروتون‌ها
-          در هسته اتم حضور دارد.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">−</div>
-        <h3>الکترون</h3>
-        <p>
-          ذره‌ای با بار منفی که در ناحیه پیرامون هسته
-          توصیف می‌شود.
-        </p>
-      </article>
-
-    </div>
-
-    <div class="sim-panel" style="margin-top:22px">
-
-      <div class="tag">ATOM SCIENCE</div>
-
-      <h3>یک نکته مهم درباره مدل اتم</h3>
-
-      <p>
-        تصویرهای مداری اتم که در کتاب‌های آموزشی دیده می‌شوند،
-        نمایش‌های ساده‌شده هستند. در مدل کوانتومی،
-        الکترون‌ها با اوربیتال‌ها و توزیع احتمال توصیف می‌شوند.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     NUCLEAR PHYSICS
-========================= -->
-
-<section id="nuclear">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">NUCLEAR PHYSICS</div>
-        <h2>آشنایی با فیزیک هسته‌ای</h2>
-      </div>
-
-      <p>
-        از ساختار هسته تا تغییرات طبیعی آن؛
-        مفاهیم پایه را با نگاهی علمی بررسی کن.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">◉</div>
-        <h3>ساختار هسته</h3>
-        <p>
-          آشنایی با پروتون‌ها، نوترون‌ها،
-          عدد اتمی و عدد جرمی.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">⌛</div>
-        <h3>نیمه‌عمر</h3>
-        <p>
-          بررسی مفهوم نیمه‌عمر و مدل آماری
-          تغییر تعداد هسته‌های ناپایدار.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">✧</div>
-        <h3>پرتوزایی</h3>
-        <p>
-          شناخت علمی انواع تابش و ویژگی‌های
-          عمومی آن‌ها در طبیعت.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     VIRTUAL LAB
-========================= -->
-
-<section class="lab" id="lab">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">VIRTUAL SCIENCE LAB</div>
-        <h2>آزمایشگاه مجازی فرانو</h2>
-      </div>
-
-      <p>
-        مفاهیم علمی را فقط نخوان؛
-        آن‌ها را با مدل‌های آموزشی و محاسبات تعاملی تجربه کن.
-      </p>
-    </div>
-
-
-    <div class="simulator">
-
-      <div class="sim-panel">
-
-        <div class="tag">SIMULATION 01</div>
-
-        <h3>شبیه‌ساز نیمه‌عمر</h3>
-
-        <p style="color:var(--muted);font-size:12px">
-          مقدار اولیه، نیمه‌عمر و زمان سپری‌شده را تغییر بده
-          و نتیجه مدل ریاضی را مشاهده کن.
-        </p>
-
-
-        <div class="field">
-          <label for="initial">
-            مقدار اولیه (واحد فرضی)
-          </label>
-
-          <input
-            id="initial"
-            type="number"
-            min="1"
-            max="1000000"
-            value="100">
+    <!-- نوار بالا -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">⚛</div>
+            <div class="logo-text">FARANO</div>
         </div>
 
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">خانه</a></li>
+                <li><a href="#">آموزش</a></li>
+                <li><a href="#">آزمایشگاه مجازی</a></li>
+                <li><a href="#">آزمون‌ها</a></li>
+                <li><a href="#">منابع علمی</a></li>
+                <li><a href="#">درباره ما</a></li>
+                <li><a href="#">تماس با ما</a></li>
+            </ul>
+        </nav>
 
-        <div class="field">
-          <label for="half">
-            نیمه‌عمر (واحد زمان)
-          </label>
-
-          <input
-            id="half"
-            type="number"
-            min="0.01"
-            max="1000000"
-            step="any"
-            value="10">
+        <div class="header-actions">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" placeholder="جستجو در سایت...">
+            </div>
+            <button class="icon-btn">🌙</button>
+            <button class="icon-btn">👤</button>
         </div>
+    </header>
 
-
-        <div class="field">
-          <label for="elapsed">
-            زمان سپری‌شده:
-            <b id="timeLabel">20</b>
-          </label>
-
-          <input
-            id="elapsed"
-            type="range"
-            min="0"
-            max="50"
-            value="20">
+    <!-- بخش هیرو -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title-en">FARANO</h1>
+            <h2 class="hero-title-fa">دروازه‌ای به دنیای شگفت‌انگیز علم و انرژی هسته‌ای</h2>
+            <p class="hero-desc">یادگیری، کشف، تجربه... با FARANO، علم را ساده‌تر از همیشه تجربه کنید.</p>
+            <a href="#" class="btn-primary">شروع یادگیری <span>←</span></a>
         </div>
+        <div class="hero-visual"></div>
+    </section>
 
-
-        <div class="result">
-
-          <small>مقدار باقی‌مانده در مدل</small>
-
-          <strong id="remaining">25</strong>
-
-          <div class="bar-bg">
-            <div class="bar-fill" id="bar"></div>
-          </div>
-
-          <small id="percent">
-            ۲۵٪ از مقدار اولیه
-          </small>
-
+    <!-- بخش کارت‌های شیشه‌ای -->
+    <section class="features-section">
+        <div class="glass-grid">
+            <div class="glass-card">
+                <div class="card-icon">🎓</div>
+                <h3>آموزش تعاملی</h3>
+                <p>یادگیری جذاب و تصویری مفاهیم پیچیده هسته‌ای با جدیدترین متدهای آموزشی.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">🧪</div>
+                <h3>آزمایشگاه مجازی</h3>
+                <p>تجربه عملی مفاهیم علمی بدون نیاز به تجهیزات فیزیکی خطرناک.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">📊</div>
+                <h3>آزمون و ارزیابی</h3>
+                <p>سنجش دانش و مهارت با آزمون‌های استاندارد و بازخورد لحظه‌ای.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">📈</div>
+                <h3>داده‌های علمی</h3>
+                <p>دسترسی به اطلاعات و نمودارهای به‌روز و معتبر علمی جهان.</p>
+            </div>
         </div>
-
-      </div>
-
-
-      <div class="sim-panel">
-
-        <div class="tag">MATHEMATICAL MODEL</div>
-
-        <h3>قانون تغییر مقدار</h3>
-
-        <div class="formula">
-          N = N₀ × (½)ᵗ⁄ᵀ
-        </div>
-
-        <p style="color:var(--muted);font-size:13px">
-          در این رابطه:
-        </p>
-
-        <p>
-          <b style="color:var(--gold)">N</b>
-          مقدار باقی‌مانده است.
-        </p>
-
-        <p>
-          <b style="color:var(--gold)">N₀</b>
-          مقدار اولیه است.
-        </p>
-
-        <p>
-          <b style="color:var(--gold)">t</b>
-          زمان سپری‌شده است.
-        </p>
-
-        <p>
-          <b style="color:var(--gold)">T</b>
-          نیمه‌عمر است.
-        </p>
-
-
-        <div class="result">
-
-          <small>توضیح علمی</small>
-
-          <p style="font-size:12px;margin:5px 0">
-            در مدل نمایی واپاشی، پس از گذشت هر نیمه‌عمر،
-            مقدار مورد انتظار هسته‌های ناپایدار باقی‌مانده
-            به نصف مقدار پیشین می‌رسد.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     APPLICATIONS
-========================= -->
-
-<section id="applications">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">SCIENCE FOR HUMANITY</div>
-        <h2>فناوری در خدمت زندگی</h2>
-      </div>
-
-      <p>
-        فناوری‌های هسته‌ای و پرتوی در حوزه‌های مختلف
-        پزشکی، صنعت، کشاورزی و محیط‌زیست کاربرد دارند.
-      </p>
-    </div>
-
-
-    <div class="grid applications">
-
-      <article class="card application">
-        <div class="card-icon">✚</div>
-        <h3>پزشکی هسته‌ای</h3>
-        <p>
-          تصویربرداری تشخیصی، بررسی عملکرد اندام‌ها
-          و برخی روش‌های درمانی.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">❋</div>
-        <h3>کشاورزی</h3>
-        <p>
-          پژوهش درباره گیاهان، مدیریت آفات
-          و بهبود روش‌های نگهداری محصولات.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">⌁</div>
-        <h3>صنعت</h3>
-        <p>
-          آزمون‌های غیرمخرب، بررسی مواد
-          و کنترل کیفیت صنعتی.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">♧</div>
-        <h3>محیط‌زیست</h3>
-        <p>
-          مطالعه منابع آب، بررسی آلاینده‌ها
-          و پژوهش‌های محیطی.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">⚡</div>
-        <h3>تولید انرژی</h3>
-        <p>
-          شناخت اصول تولید برق در نیروگاه‌های هسته‌ای
-          و نقش آن در سامانه انرژی.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">◈</div>
-        <h3>پژوهش علمی</h3>
-        <p>
-          استفاده از روش‌های علمی و ابزارهای پرتوی
-          در مطالعات تخصصی.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">⌘</div>
-        <h3>فناوری مواد</h3>
-        <p>
-          بررسی ویژگی‌های مواد و مطالعه تغییرات
-          آن‌ها در شرایط گوناگون.
-        </p>
-      </article>
-
-
-      <article class="card application">
-        <div class="card-icon">◎</div>
-        <h3>علوم پایه</h3>
-        <p>
-          توسعه شناخت انسان از ماده،
-          انرژی و ساختار جهان.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     RADIATION SAFETY
-========================= -->
-
-<section class="lab" id="safety">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">RADIATION PROTECTION</div>
-        <h2>ایمنی پرتویی؛ علم همراه با مسئولیت</h2>
-      </div>
-
-      <p>
-        شناخت پرتوها و اصول حفاظت پرتویی،
-        بخشی ضروری از آموزش فناوری‌های هسته‌ای است.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">◈</div>
-        <h3>شناخت پرتوها</h3>
-        <p>
-          آشنایی مفهومی با پرتوهای یون‌ساز
-          و غیریون‌ساز و ویژگی‌های آن‌ها.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">✓</div>
-        <h3>حفاظت پرتویی</h3>
-        <p>
-          شناخت اصول عمومی کاهش مواجهه
-          و اهمیت کنترل و نظارت تخصصی.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">⌂</div>
-        <h3>مسئولیت علمی</h3>
-        <p>
-          یادگیری ایمنی، رعایت دستورالعمل‌ها
-          و مراجعه به متخصصان مجاز.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     ACADEMY
-========================= -->
-
-<section id="academy">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">FARANO ACADEMY</div>
-        <h2>آکادمی یادگیری فرانو</h2>
-      </div>
-
-      <p>
-        یادگیری را به یک مسیر منظم تبدیل کن؛
-        از مفاهیم پایه شروع کن و قدم‌به‌قدم پیش برو.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">Ⅰ</div>
-        <h3>سطح مقدماتی</h3>
-        <p>
-          آشنایی با ماده، اتم، عناصر و ساختار بنیادی آن‌ها.
-        </p>
-        <a href="#atom">شروع از مبانی ←</a>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">Ⅱ</div>
-        <h3>سطح میانی</h3>
-        <p>
-          مطالعه ایزوتوپ‌ها، پرتوزایی، نیمه‌عمر
-          و مفاهیم فیزیک هسته‌ای.
-        </p>
-        <a href="#nuclear">ادامه یادگیری ←</a>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">Ⅲ</div>
-        <h3>سطح پیشرفته</h3>
-        <p>
-          آشنایی با کاربردها، تحلیل علمی
-          و بررسی منابع پژوهشی.
-        </p>
-        <a href="#sources">مطالعه منابع ←</a>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     QUIZ
-========================= -->
-
-<section class="lab" id="quiz">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">TEST YOUR KNOWLEDGE</div>
-        <h2>چالش دانایی فرانو</h2>
-      </div>
-
-      <p>
-        دانسته‌هایت را محک بزن و با هر پاسخ،
-        یک قدم به درک عمیق‌تر علم نزدیک شو.
-      </p>
-    </div>
-
-
-    <div class="sim-panel"
-      style="max-width:720px;margin:auto">
-
-      <div class="tag" id="question-number">
-        پرسش ۱ از ۳
-      </div>
-
-      <h3 id="question">
-        کدام ذره در هسته اتم قرار دارد؟
-      </h3>
-
-      <div class="quiz-options" id="options">
-
-        <button data-answer="0">الکترون</button>
-
-        <button data-answer="1">
-          پروتون و نوترون
-        </button>
-
-        <button data-answer="2">فوتون</button>
-
-      </div>
-
-      <div id="quiz-feedback" aria-live="polite"></div>
-
-      <button class="primary" id="nextQuestion"
-        style="display:none">
-        پرسش بعدی ←
-      </button>
-
-      <div id="score" class="tag"
-        style="margin-top:15px"></div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     RESEARCH CENTER
-========================= -->
-
-<section id="research">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">RESEARCH & DISCOVERY</div>
-        <h2>مرکز پژوهش و کشف</h2>
-      </div>
-
-      <p>
-        علم با پرسش آغاز می‌شود و با پژوهش،
-        مشاهده و بررسی شواهد پیشرفت می‌کند.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">⌕</div>
-        <h3>پرسش علمی</h3>
-        <p>
-          یک پدیده را انتخاب کن و پرسش‌های
-          قابل بررسی درباره آن مطرح کن.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">▤</div>
-        <h3>تحلیل داده</h3>
-        <p>
-          داده‌ها را سازمان‌دهی کن،
-          نمودار بساز و نتایج را بررسی کن.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">✧</div>
-        <h3>ارائه پژوهش</h3>
-        <p>
-          یافته‌ها را با روش علمی،
-          منابع معتبر و توضیحات روشن ارائه کن.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     SCIENTIFIC SOURCES
-========================= -->
-
-<section class="lab" id="sources">
-
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="kicker">SCIENTIFIC LIBRARY</div>
-        <h2>کتابخانه منابع علمی</h2>
-      </div>
-
-      <p>
-        اعتبار علمی فرانو بر پایه منابع قابل بررسی،
-        مستند و معتبر بنا می‌شود.
-      </p>
-    </div>
-
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-icon">◎</div>
-        <h3>آژانس بین‌المللی انرژی اتمی</h3>
-        <p>
-          منابع آموزشی و اطلاعات عمومی درباره
-          فناوری‌های هسته‌ای صلح‌آمیز.
-        </p>
-        <a href="https://www.iaea.org/"
-          target="_blank" rel="noopener noreferrer">
-          مشاهده وب‌سایت رسمی ←
-        </a>
-      </article>
-
-
-      <article class="card">
-        <div class="card-icon">◈</div>
-        <h3>آزمایشگاه ملی لارنس برکلی</h3>
-        <p>
-          داده‌ها و اطلاعات علمی درباره
-          عناصر و ایزوتوپ‌ها.
-        </p>
-        <a href="https://www.lbl.gov/"
-          target="_blank" rel="noopener noreferrer">
-          مشاهده وب‌سایت رسمی ←
-        </a>
-      </article>
-
-
-      <article class="card">
-        <div class="card-icon">✧</div>
-        <h3>سازمان جهانی بهداشت</h3>
-        <p>
-          اطلاعات عمومی و علمی درباره
-          سلامت، پزشکی و حفاظت در برابر پرتوها.
-        </p>
-        <a href="https://www.who.int/"
-          target="_blank" rel="noopener noreferrer">
-          مشاهده وب‌سایت رسمی ←
-        </a>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     FINAL CALL TO ACTION
-========================= -->
-
-<section id="begin">
-
-  <div class="container">
-
-    <div class="sim-panel"
-      style="text-align:center;padding:45px 25px">
-
-      <div class="kicker">
-        YOUR JOURNEY STARTS HERE
-      </div>
-
-      <h2>
-        آینده با یک پرسش آغاز می‌شود.
-      </h2>
-
-      <p style="color:var(--muted);max-width:600px;margin:12px auto">
-        کنجکاو باش، یاد بگیر، آزمایش کن و
-        مرزهای دانسته‌های خودت را گسترش بده.
-      </p>
-
-      <div class="actions"
-        style="justify-content:center">
-
-        <a href="#discover" class="primary">
-          آغاز سفر علمی ↗
-        </a>
-
-        <a href="#sources" class="secondary">
-          مشاهده منابع
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-</main>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-  <div class="container footer-row">
-
-    <div>
-      <div class="footer-brand">
-        FARANO | فرانو
-      </div>
-
-      <div>
-        فراتر از دانش امروز؛ آینده با پرسش آغاز می‌شود.
-      </div>
-    </div>
-
-
-    <div>
-      پلتفرم آموزشی مستقل علم و فناوری‌های هسته‌ای صلح‌آمیز
-    </div>
-
-
-    <div>
-      © ۱۴۰۵ FARANO
-    </div>
-
-  </div>
-
-</footer>
-
-
-<!-- =========================
-     APPLICATION JAVASCRIPT
-========================= -->
-
-<script src="app.js" defer></script>
+    </section>
 
 </body>
 </html>
