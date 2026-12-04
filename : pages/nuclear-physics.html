@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05090B">
+  <meta name="description" content="آموزش مفاهیم فیزیک هسته‌ای، ساختار هسته، نیروهای هسته‌ای و واپاشی پرتوزا در فرانو.">
+  <title>فیزیک هسته‌ای | FARANO</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+  <style>
+    .nuclear-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 7%;
+      border: 1px solid rgba(0,201,183,.2);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(0,201,183,.13), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(233,185,73,.12), transparent 30%),
+        #091315;
+    }
+    .nuclear-hero h1 {
+      font-size: clamp(2.2rem,6vw,4.7rem);
+      line-height: 1.5;
+      max-width: 800px;
+    }
+    .nuclear-hero p {
+      max-width: 650px;
+      color: var(--muted,#91A5A4);
+      line-height: 2.2;
+    }
+    .eyebrow {
+      color: var(--gold,#E9B949);
+      letter-spacing: 2px;
+      font-size: .85rem;
+    }
+    .nuclear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .nuclear-card {
+      padding: 26px;
+      border: 1px solid rgba(0,201,183,.16);
+      border-radius: 20px;
+      background: rgba(11,23,25,.85);
+      transition: transform .25s,border-color .25s;
+    }
+    .nuclear-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold,#E9B949);
+    }
+    .nuclear-card .symbol {
+      font-size: 2rem;
+      color: var(--teal,#00C9B7);
+    }
+    .nuclear-card h3 { color: var(--white,#EAF5F4); }
+    .nuclear-card p {
+      color: var(--muted,#91A5A4);
+      line-height: 2;
+    }
+    .formula-panel {
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(120deg,#102322,#10191A);
+      border: 1px solid rgba(233,185,73,.25);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .formula {
+      color: var(--gold,#E9B949);
+      font-size: clamp(1.3rem,4vw,2.2rem);
+      direction: ltr;
+      margin: 20px 0;
+      font-family: serif;
+    }
+    .concept-section {
+      margin-top: 65px;
+    }
+    .concept-section > p {
+      line-height: 2.2;
+      color: var(--muted,#91A5A4);
+      max-width: 850px;
+    }
+    .info-note {
+      border-right: 3px solid var(--teal,#00C9B7);
+      background: rgba(0,201,183,.06);
+      padding: 18px;
+      border-radius: 12px;
+      line-height: 2;
+      margin: 22px 0;
+    }
+    .nuclear-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+    @media(max-width:600px) {
+      .nuclear-hero { padding: 55px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">FARANO<span> / فرانو</span></a>
+    <button id="menuBtn" class="menu-btn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+    <nav id="nav" class="nav">
+      <a href="../index.html">خانه</a>
+      <a href="atom.html">جهان اتم</a>
+      <a href="nuclear-physics.html" aria-current="page">فیزیک هسته‌ای</a>
+      <a href="virtual-lab.html">آزمایشگاه مجازی</a>
+      <a href="applications.html">کاربردها</a>
+      <a href="encyclopedia.html">دانشنامه</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="nuclear-hero">
+    <span class="eyebrow">FARANO SCIENCE / NUCLEAR PHYSICS</span>
+    <h1>جهان شگفت‌انگیز <span class="gold-text">فیزیک هسته‌ای</span></h1>
+    <p>
+      به دنیای نیروهایی سفر کن که در قلب ماده عمل می‌کنند؛
+      از ساختار هسته اتم تا انرژی پیوندی و پدیده‌های پرتوزایی.
+    </p>
+    <div class="nuclear-nav">
+      <a class="btn primary" href="#fundamentals">شروع یادگیری</a>
+      <a class="btn secondary" href="#energy">انرژی هسته‌ای</a>
+    </div>
+  </section>
+
+  <section class="concept-section" id="fundamentals">
+    <div class="section-head">
+      <span class="eyebrow">01 / FUNDAMENTALS</span>
+      <h2>مبانی فیزیک هسته‌ای</h2>
+      <p>برای شناخت هسته، ابتدا باید اجزای سازنده و ویژگی‌های آن را بشناسیم.</p>
+    </div>
+
+    <div class="nuclear-grid">
+      <article class="nuclear-card">
+        <div class="symbol">⊕</div>
+        <h3>پروتون</h3>
+        <p>ذره‌ای با بار الکتریکی مثبت که در هسته اتم قرار دارد. تعداد پروتون‌ها عدد اتمی عنصر را مشخص می‌کند.</p>
+      </article>
+      <article class="nuclear-card">
+        <div class="symbol">◉</div>
+        <h3>نوترون</h3>
+        <p>ذره‌ای بدون بار الکتریکی که همراه پروتون‌ها در هسته قرار دارد و در پایداری هسته نقش مهمی ایفا می‌کند.</p>
+      </article>
+      <article class="nuclear-card">
+        <div class="symbol">⚛</div>
+        <h3>هسته اتم</h3>
+        <p>ناحیه مرکزی و بسیار کوچک اتم که بیشتر جرم اتم در آن متمرکز شده است.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="concept-section">
+    <div class="section-head">
+      <span class="eyebrow">02 / NUCLEAR FORCES</span>
+      <h2>نیروهای هسته‌ای</h2>
+    </div>
+    <p>
+      پروتون‌ها به دلیل داشتن بار مثبت یکدیگر را الکتریکی دفع می‌کنند.
+      بااین‌حال، در فاصله‌های بسیار کوچک داخل هسته، نیروی هسته‌ای قوی
+      میان نوکلئون‌ها اثر می‌گذارد و به پیوستگی هسته کمک می‌کند.
+    </p>
+    <div class="nuclear-grid">
+      <article class="nuclear-card">
+        <h3>نیروی هسته‌ای قوی</h3>
+        <p>نیرویی بنیادی که در مقیاس زیراتمی نقش مهمی در پیوند کوارک‌ها و در شکل مؤثر خود در پیوند نوکلئون‌ها دارد.</p>
+      </article>
+      <article class="nuclear-card">
+        <h3>نیروی الکترومغناطیسی</h3>
+        <p>نیرویی که میان ذرات باردار اثر می‌گذارد و میان پروتون‌های هسته دافعه ایجاد می‌کند.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="concept-section" id="energy">
+    <div class="section-head">
+      <span class="eyebrow">03 / BINDING ENERGY</span>
+      <h2>انرژی پیوند هسته‌ای</h2>
+    </div>
+    <p>
+      انرژی پیوند، انرژی لازم برای جدا کردن کامل اجزای یک هسته از یکدیگر است.
+      این مفهوم به پایداری هسته‌ها و تفاوت جرم هسته با مجموع جرم نوکلئون‌های آزاد مرتبط است.
+    </p>
+    <div class="formula-panel">
+      <h3>رابطه هم‌ارزی جرم و انرژی</h3>
+      <div class="formula">E = mc²</div>
+      <p>جرم و انرژی دو کمیت مرتبط هستند. در این رابطه c سرعت نور در خلأ است.</p>
+    </div>
+  </section>
+
+  <section class="concept-section">
+    <div class="section-head">
+      <span class="eyebrow">04 / RADIOACTIVITY</span>
+      <h2>پرتوزایی چیست؟</h2>
+    </div>
+    <p>
+      برخی هسته‌های اتمی ناپایدارند و به‌طور طبیعی تغییر می‌کنند تا به حالت
+      پایدارتر برسند. این فرایند را واپاشی پرتوزا می‌نامند.
+    </p>
+    <div class="nuclear-grid">
+      <article class="nuclear-card">
+        <h3>پرتو آلفا</h3>
+        <p>از یک هسته هلیوم شامل دو پروتون و دو نوترون تشکیل شده است.</p>
+      </article>
+      <article class="nuclear-card">
+        <h3>پرتو بتا</h3>
+        <p>در برخی واپاشی‌ها، ذراتی مانند الکترون یا پوزیترون گسیل می‌شوند.</p>
+      </article>
+      <article class="nuclear-card">
+        <h3>پرتو گاما</h3>
+        <p>نوعی تابش الکترومغناطیسی با انرژی بالا است که می‌تواند هنگام گذار هسته به حالت انرژی پایین‌تر گسیل شود.</p>
+      </article>
+    </div>
+    <div class="info-note">
+      نکته علمی: پرتوزایی طبیعی در محیط اطراف ما وجود دارد. شناخت آن به آموزش اصول ایمنی و استفاده مسئولانه از فناوری کمک می‌کند.
+    </div>
+  </section>
+
+  <section class="concept-section">
+    <div class="section-head">
+      <span class="eyebrow">05 / KNOWLEDGE CHECK</span>
+      <h2>مرور آموخته‌ها</h2>
+    </div>
+    <div class="nuclear-card">
+      <h3>کدام ذره در هسته اتم بار الکتریکی ندارد؟</h3>
+      <div id="nuclear-options" class="nuclear-grid">
+        <button class="btn secondary" data-answer="wrong">پروتون</button>
+        <button class="btn secondary" data-answer="correct">نوترون</button>
+        <button class="btn secondary" data-answer="wrong">الکترون</button>
+      </div>
+      <p id="nuclear-feedback" aria-live="polite"></p>
+      <button id="nuclear-reset" class="btn primary" type="button">تکرار پرسش</button>
+    </div>
+  </section>
+
+  <section class="concept-section">
+    <div class="section-head">
+      <span class="eyebrow">CONTINUE EXPLORING</span>
+      <h2>سفر علمی خود را ادامه بده</h2>
+    </div>
+    <div class="nuclear-nav">
+      <a class="btn secondary" href="atom.html">جهان اتم</a>
+      <a class="btn secondary" href="virtual-lab.html">آزمایشگاه مجازی</a>
+      <a class="btn primary" href="../index.html">بازگشت به خانه</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>FARANO — فراتر از دانش امروز</p>
+    <p>آینده با پرسش آغاز می‌شود.</p>
+    <a href="../index.html">صفحه اصلی</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const options = document.getElementById("nuclear-options");
+  const feedback = document.getElementById("nuclear-feedback");
+  const reset = document.getElementById("nuclear-reset");
+
+  if (!options || !feedback || !reset) return;
+
+  options.addEventListener("click", event => {
+    const button = event.target.closest("button[data-answer]");
+    if (!button) return;
+
+    options.querySelectorAll("button").forEach(item => {
+      item.disabled = true;
+    });
+
+    if (button.dataset.answer === "correct") {
+      feedback.textContent = "آفرین! نوترون بار الکتریکی ندارد.";
+    } else {
+      feedback.textContent = "پاسخ درست نوترون است. پروتون مثبت و الکترون منفی است.";
+    }
+  });
+
+  reset.addEventListener("click", () => {
+    options.querySelectorAll("button").forEach(item => {
+      item.disabled = false;
+    });
+    feedback.textContent = "";
+  });
+})();
+</script>
+
+</body>
+</html>
