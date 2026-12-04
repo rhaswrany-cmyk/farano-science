@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05090B">
+  <meta name="description" content="آموزش اصول حفاظت در برابر پرتوهای یون‌ساز، شناخت پرتوها، پایش پرتویی و فرهنگ ایمنی در فرانو.">
+  <title>ایمنی و حفاظت پرتویی | FARANO</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+
+  <style>
+    .safety-hero {
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      padding:clamp(48px,8vw,100px) clamp(22px,6vw,75px);
+      border:1px solid rgba(0,201,183,.22);
+      border-radius:28px;
+      background:
+        radial-gradient(ellipse at 85% 20%,rgba(0,201,183,.16),transparent 40%),
+        radial-gradient(ellipse at 10% 90%,rgba(233,185,73,.13),transparent 38%),
+        #091315;
+    }
+    .safety-hero h1 {
+      font-size:clamp(2.2rem,6vw,4.5rem);
+      line-height:1.45;
+      max-width:850px;
+    }
+    .safety-hero p {
+      max-width:680px;
+      color:var(--muted,#91A5A4);
+      line-height:2.2;
+    }
+    .safety-eyebrow {
+      color:var(--gold,#E9B949);
+      letter-spacing:2px;
+      font-size:.8rem;
+    }
+    .safety-section { margin-top:70px; }
+    .safety-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+      gap:20px;
+      margin-top:25px;
+    }
+    .safety-card {
+      padding:25px;
+      border-radius:20px;
+      border:1px solid rgba(0,201,183,.17);
+      background:linear-gradient(145deg,#10201F,#091315);
+      transition:transform .25s,border-color .25s;
+    }
+    .safety-card:hover {
+      transform:translateY(-5px);
+      border-color:var(--gold,#E9B949);
+    }
+    .safety-symbol {
+      font-size:2rem;
+      color:var(--teal,#00C9B7);
+      margin-bottom:15px;
+    }
+    .safety-card h3 { margin:0 0 12px; }
+    .safety-card p {
+      color:var(--muted,#91A5A4);
+      line-height:2.1;
+      margin:0;
+    }
+    .safety-panel {
+      padding:clamp(22px,4vw,36px);
+      border-radius:22px;
+      border:1px solid rgba(233,185,73,.22);
+      background:linear-gradient(145deg,#102322,#0B1719);
+      margin-top:25px;
+    }
+    .safety-panel p {
+      color:var(--muted,#91A5A4);
+      line-height:2.1;
+    }
+    .safety-note {
+      padding:19px;
+      border-right:3px solid var(--gold,#E9B949);
+      background:rgba(233,185,73,.06);
+      border-radius:12px;
+      line-height:2.1;
+      margin-top:24px;
+      color:var(--muted,#91A5A4);
+    }
+    .safety-list {
+      display:grid;
+      gap:13px;
+      margin-top:20px;
+    }
+    .safety-list-item {
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      padding:15px;
+      border-radius:13px;
+      background:rgba(0,201,183,.045);
+      border:1px solid rgba(0,201,183,.1);
+      line-height:2;
+    }
+    .safety-list-item span:first-child {
+      color:var(--teal,#00C9B7);
+      font-size:1.2rem;
+    }
+    .safety-quiz {
+      padding:clamp(22px,4vw,36px);
+      border-radius:22px;
+      border:1px solid rgba(0,201,183,.2);
+      background:#0B1719;
+      margin-top:25px;
+    }
+    .safety-options {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:12px;
+      margin-top:20px;
+    }
+    .safety-answer {
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(0,201,183,.24);
+      background:#091315;
+      color:var(--white,#EAF5F4);
+      font:inherit;
+      cursor:pointer;
+      text-align:center;
+    }
+    .safety-answer:disabled {
+      cursor:default;
+      opacity:.8;
+    }
+    .safety-answer:focus-visible {
+      outline:2px solid var(--gold,#E9B949);
+      outline-offset:3px;
+    }
+    .safety-feedback {
+      min-height:30px;
+      margin-top:18px;
+      color:var(--teal,#00C9B7);
+      line-height:2;
+    }
+    .safety-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:28px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">FARANO<span> / فرانو</span></a>
+    <button id="menuBtn" class="menu-btn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+    <nav id="nav" class="nav">
+      <a href="../index.html">خانه</a>
+      <a href="atom.html">جهان اتم</a>
+      <a href="nuclear-physics.html">فیزیک هسته‌ای</a>
+      <a href="virtual-lab.html">آزمایشگاه مجازی</a>
+      <a href="applications.html">کاربردها</a>
+      <a href="radiation-safety.html" aria-current="page">ایمنی پرتویی</a>
+      <a href="encyclopedia.html">دانشنامه</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="safety-hero">
+    <span class="safety-eyebrow">FARANO / RADIATION PROTECTION</span>
+    <h1>دانش، آگاهی و <span class="gold-text">ایمنی پرتویی</span></h1>
+    <p>
+      شناخت پرتوها و اصول حفاظت پرتویی، بخش جدایی‌ناپذیر استفاده مسئولانه
+      از فناوری‌های هسته‌ای است. در این بخش با مفاهیم علمی ایمنی،
+      پایش پرتویی و استانداردهای حفاظت آشنا می‌شوی.
+    </p>
+    <div class="safety-actions">
+      <a class="btn primary" href="#principles">اصول حفاظت پرتویی</a>
+      <a class="btn secondary" href="#knowledge">آزمون دانش</a>
+    </div>
+  </section>
+
+  <section class="safety-section" id="principles">
+    <div class="section-head">
+      <span class="safety-eyebrow">01 / CORE CONCEPTS</span>
+      <h2>مفاهیم پایه حفاظت پرتویی</h2>
+      <p>برای درک ایمنی، ابتدا باید بدانیم با چه پدیده‌ای روبه‌رو هستیم.</p>
+    </div>
+
+    <div class="safety-grid">
+      <article class="safety-card">
+        <div class="safety-symbol">☢</div>
+        <h3>تابش یون‌ساز</h3>
+        <p>
+          تابشی که انرژی کافی برای جدا کردن الکترون از اتم‌ها یا مولکول‌ها
+          و ایجاد یون دارد. برخی پرتوهای آلفا، بتا، گاما و پرتو ایکس در
+          این گروه قرار می‌گیرند.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <div class="safety-symbol">◎</div>
+        <h3>دوز پرتویی</h3>
+        <p>
+          کمیتی برای توصیف اثر یا میزان انرژی منتقل‌شده از تابش به ماده
+          یا بافت است. دوز جذبی با واحد گری و دوز معادل و مؤثر با واحد
+          سیورت بیان می‌شوند.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <div class="safety-symbol">◷</div>
+        <h3>پایش پرتویی</h3>
+        <p>
+          اندازه‌گیری و ارزیابی شرایط پرتویی محیط یا افراد با ابزارهای
+          تخصصی و کالیبره‌شده، مطابق دستورالعمل‌های معتبر.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="safety-section">
+    <div class="section-head">
+      <span class="safety-eyebrow">02 / RADIATION TYPES</span>
+      <h2>شناخت انواع تابش</h2>
+    </div>
+
+    <div class="safety-grid">
+      <article class="safety-card">
+        <h3>تابش آلفا</h3>
+        <p>
+          از ذراتی شامل دو پروتون و دو نوترون تشکیل شده است.
+          قدرت یون‌سازی آن زیاد است، اما نفوذپذیری آن در مواد معمولاً کم است.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <h3>تابش بتا</h3>
+        <p>
+          از الکترون یا پوزیترون پرانرژی تشکیل می‌شود و ویژگی‌های
+          یون‌سازی و نفوذ آن با تابش آلفا متفاوت است.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <h3>تابش گاما</h3>
+        <p>
+          تابشی الکترومغناطیسی با انرژی بالا است که می‌تواند
+          قدرت نفوذ قابل توجهی در مواد داشته باشد.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <h3>پرتو ایکس</h3>
+        <p>
+          تابشی الکترومغناطیسی است که در فناوری تصویربرداری پزشکی
+          و کاربردهای صنعتی نیز استفاده می‌شود.
+        </p>
+      </article>
+    </div>
+
+    <div class="safety-note">
+      ویژگی‌های هر تابش به انرژی، نوع ماده و شرایط محیط بستگی دارد.
+      هیچ نوع تابشی را نمی‌توان صرفاً با یک ویژگی، کاملاً بی‌خطر یا خطرناک دانست.
+    </div>
+  </section>
+
+  <section class="safety-section">
+    <div class="section-head">
+      <span class="safety-eyebrow">03 / PROTECTION FRAMEWORK</span>
+      <h2>سه اصل شناخته‌شده حفاظت پرتویی</h2>
+      <p>
+        در استانداردهای حفاظت پرتویی، اصول بنیادینی برای مدیریت مواجهه
+        با پرتوهای یون‌ساز مطرح شده‌اند.
+      </p>
+    </div>
+
+    <div class="safety-grid">
+      <article class="safety-card">
+        <div class="safety-symbol">⌛</div>
+        <h3>زمان</h3>
+        <p>
+          مدت مواجهه یکی از عوامل مؤثر بر میزان دوز دریافتی است.
+          مدیریت مواجهه باید توسط افراد آموزش‌دیده و طبق مقررات انجام شود.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <div class="safety-symbol">↔</div>
+        <h3>فاصله</h3>
+        <p>
+          فاصله از برخی منابع تابش می‌تواند بر شدت مواجهه اثر بگذارد.
+          این موضوع به نوع منبع و شرایط هندسی وابسته است.
+        </p>
+      </article>
+
+      <article class="safety-card">
+        <div class="safety-symbol">▣</div>
+        <h3>حفاظ مناسب</h3>
+        <p>
+          نوع حفاظ باید متناسب با نوع و انرژی تابش و بر اساس طراحی
+          و ارزیابی تخصصی انتخاب شود.
+        </p>
+      </article>
+    </div>
+
+    <div class="safety-note">
+      این سه اصل صرفاً مفاهیم آموزشی هستند و دستورالعمل عملیاتی برای
+      نزدیک شدن به منابع پرتوزا محسوب نمی‌شوند. کار با منابع پرتویی
+      فقط در محیط‌های مجاز و تحت نظارت متخصصان انجام می‌شود.
+    </div>
+  </section>
+
+  <section class="safety-section">
+    <div class="section-head">
+      <span class="safety-eyebrow">04 / SAFETY CULTURE</span>
+      <h2>فرهنگ ایمنی؛ مسئولیت همگانی</h2>
+    </div>
+
+    <div class="safety-panel">
+      <h3>اصول مهم در محیط‌های دارای فناوری پرتویی</h3>
+      <div class="safety-list">
+        <div class="safety-list-item">
+          <span>✓</span>
+          <span>رعایت مقررات و دستورالعمل‌های رسمی حفاظت پرتویی.</span>
+        </div>
+        <div class="safety-list-item">
+          <span>✓</span>
+          <span>استفاده از خدمات مراکز دارای مجوز و متخصصان صلاحیت‌دار.</span>
+        </div>
+        <div class="safety-list-item">
+          <span>✓</span>
+          <span>توجه به علائم هشدار و محدوده‌های دسترسی کنترل‌شده.</span>
+        </div>
+        <div class="safety-list-item">
+          <span>✓</span>
+          <span>گزارش شرایط غیرعادی به مسئولان ایمنی و افراد متخصص.</span>
+        </div>
+        <div class="safety-list-item">
+          <span>✓</span>
+          <span>استفاده از اطلاعات علمی معتبر به‌جای شایعات و برداشت‌های نادرست.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety-section" id="knowledge">
+    <div class="section-head">
+      <span class="safety-eyebrow">05 / KNOWLEDGE ASSESSMENT</span>
+      <h2>آزمون دانش حفاظت پرتویی</h2>
+      <p>مفاهیم این بخش را با چند پرسش مرور کن.</p>
+    </div>
+
+    <div class="safety-quiz">
+      <p id="safety-progress">پرسش ۱ از ۴</p>
+      <h3 id="safety-question">واحد دوز جذبی چیست؟</h3>
+
+      <div class="safety-options" id="safety-options">
+        <button class="safety-answer" type="button" data-index="0">گری</button>
+        <button class="safety-answer" type="button" data-index="1">متر</button>
+        <button class="safety-answer" type="button" data-index="2">وات</button>
+      </div>
+
+      <p class="safety-feedback" id="safety-feedback" aria-live="polite"></p>
+
+      <button class="btn primary" id="safety-next" type="button" disabled>
+        پرسش بعدی
+      </button>
+
+      <p class="safety-feedback" id="safety-result" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="safety-section">
+    <div class="section-head">
+      <span class="safety-eyebrow">CONTINUE LEARNING</span>
+      <h2>مسیر یادگیری خود را ادامه بده</h2>
+    </div>
+    <div class="safety-actions">
+      <a class="btn secondary" href="nuclear-physics.html">فیزیک هسته‌ای</a>
+      <a class="btn secondary" href="applications.html">کاربردهای فناوری هسته‌ای</a>
+      <a class="btn secondary" href="virtual-lab.html">آزمایشگاه مجازی</a>
+      <a class="btn primary" href="../index.html">صفحه اصلی</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>FARANO — فراتر از دانش امروز</p>
+    <p>آینده با پرسش آغاز می‌شود.</p>
+    <a href="../index.html">بازگشت به صفحه اصلی</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const questions = [
+    {
+      question:"واحد دوز جذبی چیست؟",
+      answers:["گری","متر","وات"],
+      correct:0,
+      explanation:"درست است! واحد SI دوز جذبی، گری (Gy) است."
+    },
+    {
+      question:"واحد دوز معادل و مؤثر چیست؟",
+      answers:["ژول","سیورت","آمپر"],
+      correct:1,
+      explanation:"آفرین! سیورت (Sv) واحد دوز معادل و مؤثر است."
+    },
+    {
+      question:"کدام مورد یکی از اصول پایه حفاظت پرتویی است؟",
+      answers:["افزایش بی‌دلیل مواجهه","مدیریت زمان مواجهه","نادیده گرفتن علائم هشدار"],
+      correct:1,
+      explanation:"درست است! مدیریت زمان یکی از اصول شناخته‌شده حفاظت پرتویی است."
+    },
+    {
+      question:"چه کسی باید دستورالعمل‌های تخصصی کار با منابع پرتویی را تعیین کند؟",
+      answers:["هر فرد بدون آموزش","افراد متخصص و مسئولان مجاز","بازدیدکنندگان"],
+      correct:1,
+      explanation:"درست است! این مسئولیت بر عهده متخصصان و مسئولان دارای صلاحیت است."
+    }
+  ];
+
+  const progress = document.getElementById("safety-progress");
+  const questionElement = document.getElementById("safety-question");
+  const options = document.getElementById("safety-options");
+  const feedback = document.getElementById("safety-feedback");
+  const next = document.getElementById("safety-next");
+  const result = document.getElementById("safety-result");
+
+  if (!progress || !questionElement || !options || !feedback || !next) return;
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+  let finished = false;
+
+  function renderQuestion() {
+    answered = false;
+    const item = questions[current];
+
+    progress.textContent = "پرسش " + (current + 1) + " از " + questions.length;
+    questionElement.textContent = item.question;
+    feedback.textContent = "";
+    next.disabled = true;
+    next.textContent = "پرسش بعدی";
+
+    options.replaceChildren();
+
+    item.answers.forEach((answer,index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "safety-answer";
+      button.textContent = answer;
+      button.dataset.index = String(index);
+      options.appendChild(button);
+    });
+  }
+
+  options.addEventListener("click", event => {
+    const button = event.target.closest("button[data-index]");
+    if (!button || answered || finished) return;
+
+    answered = true;
+    const item = questions[current];
+    const selected = Number(button.dataset.index);
+
+    if (selected === item.correct) {
+      score++;
+      feedback.textContent = item.explanation;
+    } else {
+      feedback.textContent =
+        "پاسخ درست: " + item.answers[item.correct] + ". " + item.explanation;
+    }
+
+    options.querySelectorAll("button").forEach(option => {
+      option.disabled = true;
+      if (Number(option.dataset.index) === item.correct) {
+        option.style.borderColor = "#00C9B7";
+      }
+    });
+
+    next.disabled = false;
+    if (current === questions.length - 1) {
+      next.textContent = "مشاهده نتیجه";
+    }
+  });
+
+  next.addEventListener("click", () => {
+    if (finished) {
+      current = 0;
+      score = 0;
+      finished = false;
+      result.textContent = "";
+      renderQuestion();
+      return;
+    }
+
+    if (!answered) return;
+
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+      return;
+    }
+
+    finished = true;
+    questionElement.textContent = "آزمون به پایان رسید!";
+    progress.textContent = "پایان ارزیابی";
+    options.replaceChildren();
+    feedback.textContent = "نتیجه آزمون تو:";
+    result.textContent = score + " پاسخ درست از " + questions.length + " پرسش";
+    next.textContent = "تکرار آزمون";
+    next.disabled = false;
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
